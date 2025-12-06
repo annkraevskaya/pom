@@ -1,9 +1,9 @@
 import allure
 from base.base_pages import BasePage
-
+from data.urls import Urls
 class CheckoutOverviewPage(BasePage):
 
-    _PAGE_URL ="https://www.saucedemo.com/checkout-step-two.html"
+    _PAGE_URL = Urls._CHECKOUT_OVERVIEW_PAGE
 
 
     # Локторы кнопок на странице Checkout: Overview:

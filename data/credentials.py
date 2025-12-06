@@ -1,16 +1,15 @@
-import os
-from dotenv import load_dotenv
+import os  # Для работы с переменными окружения
+from dotenv import load_dotenv   # Для загрузки переменных из .env файла
 load_dotenv()
 
 
 
-
 class Credentials:
-    STAGE = os.getenv("STAGE", "dev")
 
-    if STAGE == "dev":
-        LOGIN = os.getenv("DEV_LOGIN")
-        PASSWORD = os.getenv("DEV_PASSWORD")
+
+
+        LOGIN = os.getenv("LOGIN")
+        PASSWORD = os.getenv("PASSWORD")
 
 
 

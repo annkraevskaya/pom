@@ -1,13 +1,13 @@
 import allure
 from base.base_pages import BasePage
 
-
+from data.urls import Urls
 
 class ProductsPage(BasePage):
 
-    _PAGE_URL = "https://www.saucedemo.com/inventory.html"
+    _PAGE_URL = Urls._PRODUCT_PAGE
 
-    # Products Locators:
+    # Локаторы кнопок "Добавить в корзину" для разных товаров:
 
     _ADD_TO_CART_BACKPACK = "//button[@name='add-to-cart-sauce-labs-backpack']"
     _ADD_TO_CART_BIKE_LIGHT ="//button[ @ id = 'add-to-cart-sauce-labs-bike-light']"
@@ -18,7 +18,7 @@ class ProductsPage(BasePage):
     _BASKET_ICON = "//a[@class='shopping_cart_link']"
 
 
-    # ШАГИ
+    # Методы добавления товаров в корзину:
     @allure.step("Добавить рюкзак в корзину")
     def click_add_to_cart_backpack(self):
         self.driver.find_element(*self._ADD_TO_CART_BACKPACK).click()
@@ -43,7 +43,7 @@ class ProductsPage(BasePage):
     def click_add_to_cart_tshirt_red(self):
         self.driver.find_element(*self._ADD_TO_CART_TSHIRT_RED).click()
 
-
+    @allure.step("Перейти в корзину")
     def go_to_cart(self):
         self.driver.find_element(*self._BASKET_ICON).click()
 

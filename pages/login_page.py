@@ -13,7 +13,7 @@ class LoginPage(BasePage):
     _PASSWORD_FIELD = "//input[@placeholder='Password']"
     _LOGIN_BUTTON = "//input[@type='submit']"
 
-    # Шаги (методы взаимодействия)
+    # Методы взаимодействия
     @allure.step("Ввод логина")
     def enter_login(self, login):
         self.driver.find_element(*self._LOGIN_FIELD).send_keys(login)
